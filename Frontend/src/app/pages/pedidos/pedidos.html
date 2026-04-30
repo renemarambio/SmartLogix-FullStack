@@ -1,0 +1,41 @@
+<div class="container">
+
+  <h2>Crear Pedido</h2>
+
+  <!-- PRODUCTOS -->
+  <div class="productos">
+    <div *ngFor="let p of productos()" class="producto">
+      <span>{{ p.nombre }} - {{ p.precio | currency }}</span>
+      <button (click)="agregarAlCarrito(p)">Agregar</button>
+    </div>
+  </div>
+
+  <!-- CARRITO -->
+  <h3>Carrito</h3>
+
+  <ul>
+    <li *ngFor="let item of carrito">
+      Producto {{ item.productoId }} - Cantidad: {{ item.cantidad }}
+    </li>
+  </ul>
+
+  <button (click)="crearPedido()" [disabled]="carrito.length === 0">
+    Crear Pedido
+  </button>
+
+  <hr>
+
+  <!-- PEDIDOS -->
+  <h2>Mis Pedidos</h2>
+
+  <div *ngFor="let p of pedidos()" class="pedido-card">
+    <h3>Pedido #{{ p.id }}</h3>
+    <p>Estado: {{ p.estado }}</p>
+    <p>Total: {{ p.total | currency }}</p>
+
+    <button *ngIf="p.estado === 'ABIERTO'" (click)="cerrarPedido(p.id!)">
+      Cerrar pedido
+    </button>
+  </div>
+
+</div>

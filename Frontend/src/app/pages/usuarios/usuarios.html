@@ -1,0 +1,17 @@
+<div class="container">
+
+  <h2>Mi Perfil</h2>
+
+  <div *ngIf="usuario() as u">
+
+    <p><strong>ID Auth0:</strong> {{ u.auth0Id }}</p>
+    <p><strong>Email:</strong> {{ u.email }}</p>
+    <p><strong>Nombre:</strong> {{ u.nombre }}</p>
+
+    <button (click)="sincronizar()">Sincronizar con backend</button>
+
+  </div>
+
+  <p *ngIf="!usuario()">No autenticado</p>
+
+</div>

@@ -1,0 +1,38 @@
+<div class="container">
+
+  <h2>Inventario</h2>
+
+  <p *ngIf="loading()">Cargando productos...</p>
+  <p *ngIf="error()">{{ error() }}</p>
+
+  <table *ngIf="!loading() && productos().length">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of productos()">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio | currency }}</td>
+        <td [class.low]="p.stock < 5">
+          {{ p.stock }}
+        </td>
+        <td>
+          <button (click)="agregar(p)">
+            🛒 Agregar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
