@@ -1,0 +1,1 @@
+Estrategia de Branching: GitHub Flow aplicada para el proyecto SmartLogix.
